@@ -1,12 +1,24 @@
 <!DOCTYPE html>
 <html>
 <body>
+<p>Redirigiendo...</p>
+
 <script>
-fetch("https://opensheet.elk.sh/2PACX-1vQx9GUZDemAV-PYTfhBjBUi-X-Xo2weX3SX2ViEIRQoJWloHNjeJnVpQK8T4kQetQz721_3f0n7HkEd/Hoja1")
+fetch("https://opensheet.elk.sh/12e-ubtrGWRp94Af0OZSvXSizT0eAkSRliTJ7K9x-aU0/Hoja1")
   .then(res => res.json())
   .then(data => {
-    window.location.href = data[0].A;
+    const link = data[0]["Ejercicio 10"];
+
+    if (link) {
+      window.location.href = link;
+    } else {
+      document.body.innerHTML = "No hay link";
+    }
+  })
+  .catch(() => {
+    document.body.innerHTML = "Error";
   });
 </script>
+
 </body>
 </html>
